@@ -18,9 +18,9 @@ public class NotificationCaller {
     @CircuitBreaker(name = "notificationBreaker", fallbackMethod = "fallback")
     public String sendOtp(OtpSendRequest req) {
         notificationService.sendOtp(req);  // exception caught HERE
-        return "OTP sent successfully.";
+        return "Secure OTP sent successfully.";
     }
-
+    
     public String fallback(OtpSendRequest req, Throwable ex) {
         return "Notification service is down. OTP sending failed.";
     }
@@ -29,3 +29,4 @@ public class NotificationCaller {
         return "Too many requests. Please try again later.";
     }
 }
+
